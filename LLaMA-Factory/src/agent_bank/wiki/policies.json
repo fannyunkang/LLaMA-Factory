@@ -1,0 +1,39 @@
+[
+  {
+    "id": "POL-CREDIT-001",
+    "title": "授信调查基础要求",
+    "category": "policy",
+    "tags": ["授信", "调查", "报告"],
+    "content": "授信调查应覆盖客户基本情况、股权结构、经营状况、财务表现、融资结构、担保情况、资金用途及还款来源。",
+    "source": "授信调查作业指引",
+    "links": ["TPL-CREDIT-REPORT"]
+  },
+  {
+    "id": "POL-COMPLIANCE-001",
+    "title": "合规核验要求",
+    "category": "policy",
+    "tags": ["合规", "反洗钱", "贸易真实性"],
+    "content": "业务办理前应完成客户身份识别、受益所有人核验、制裁名单筛查、贸易真实性核验和用途合规审查。",
+    "source": "合规审查作业规范",
+    "links": ["RULE-RISK-002"]
+  },
+  {
+    "id": "RULE-RISK-001",
+    "title": "贷后预警触发规则",
+    "category": "risk_rule",
+    "tags": ["贷后", "预警", "风险"],
+    "content": "连续逾期、纳税销售额明显下滑、主要结算账户流水异常下降、负面舆情、核心抵押物价值下降均应触发贷后预警。",
+    "source": "贷后管理预警规则",
+    "links": []
+  },
+  {
+    "id": "TPL-CREDIT-REPORT",
+    "title": "授信调查报告模板",
+    "category": "template",
+    "tags": ["授信报告", "模板"],
+    "content": "报告结构包括客户概况、经营分析、财务分析、授信用途、还款来源、担保分析、风险点、合规核验和审批建议。",
+    "source": "授信报告模板库",
+    "links": ["POL-CREDIT-001"]
+  }
+]
+

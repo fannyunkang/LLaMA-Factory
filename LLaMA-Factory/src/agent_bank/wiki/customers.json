@@ -1,0 +1,25 @@
+[
+  {
+    "id": "CUST-1001",
+    "name": "杭州星河精密制造有限公司",
+    "industry": "高端装备制造",
+    "rating": "A-",
+    "annual_revenue": "2.8亿元",
+    "credit_exposure": "3500万元",
+    "risk_flags": ["应收账款增长较快", "单一大客户占比偏高"],
+    "needs": ["流动资金周转", "票据结算"],
+    "recent_notes": "客户新增新能源设备订单，预计三个月内采购原材料资金需求上升。"
+  },
+  {
+    "id": "CUST-1002",
+    "name": "宁波海联供应链有限公司",
+    "industry": "供应链服务",
+    "rating": "BBB+",
+    "annual_revenue": "1.6亿元",
+    "credit_exposure": "1800万元",
+    "risk_flags": ["毛利率偏低", "上下游集中度较高"],
+    "needs": ["银行承兑汇票", "短期授信"],
+    "recent_notes": "客户希望提升票据结算效率，同时保持较低融资成本。"
+  }
+]
+

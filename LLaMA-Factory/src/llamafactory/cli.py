@@ -24,6 +24,7 @@ USAGE = (
     + "\n"
     + "| Usage:                                                             |\n"
     + "|   llamafactory-cli api -h: launch an OpenAI-style API server       |\n"
+    + "|   llamafactory-cli bank-agent: run bank Agent workflow demo        |\n"
     + "|   llamafactory-cli chat -h: launch a chat interface in CLI         |\n"
     + "|   llamafactory-cli eval -h: evaluate models                        |\n"
     + "|   llamafactory-cli export -h: merge LoRA adapters and export model |\n"
@@ -45,6 +46,7 @@ def main():
     from .extras.misc import find_available_port, get_device_count, is_env_enabled, use_ray
     from .train.tuner import export_model, run_exp
     from .webui.interface import run_web_demo, run_web_ui
+    from agent_bank.cli import main as run_bank_agent
 
     logger = logging.get_logger(__name__)
 
@@ -62,6 +64,7 @@ def main():
 
     COMMAND_MAP = {
         "api": run_api,
+        "bank-agent": run_bank_agent,
         "chat": run_chat,
         "env": print_env,
         "eval": run_eval,

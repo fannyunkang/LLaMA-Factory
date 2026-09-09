@@ -1,0 +1,6 @@
+model_name_or_path: saves/qwen2_5-1_5b-bank/merged
+template: qwen
+infer_backend: vllm
+vllm_enforce_eager: true
+trust_remote_code: true
+

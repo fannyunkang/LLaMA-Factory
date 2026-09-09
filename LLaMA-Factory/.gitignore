@@ -177,3 +177,4 @@ wandb/
 swanlog/
 generated_predictions.jsonl
 predictions_score.json
+agent_bank_traces/
