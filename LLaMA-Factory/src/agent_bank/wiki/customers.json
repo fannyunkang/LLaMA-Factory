@@ -5,21 +5,102 @@
     "industry": "高端装备制造",
     "rating": "A-",
     "annual_revenue": "2.8亿元",
+    "net_profit_margin": "6.8%",
     "credit_exposure": "3500万元",
+    "existing_products": ["流动资金贷款", "结算账户"],
     "risk_flags": ["应收账款增长较快", "单一大客户占比偏高"],
-    "needs": ["流动资金周转", "票据结算"],
-    "recent_notes": "客户新增新能源设备订单，预计三个月内采购原材料资金需求上升。"
+    "needs": ["流动资金周转", "应收账款融资", "授信调查报告"],
+    "recent_notes": "客户新增新能源设备订单，预计未来两个季度采购原材料资金需求增加。第一大客户销售占比约42%，账期从60天延长至90天。",
+    "financials": {
+      "revenue_growth": "18%",
+      "ar_turnover_days": "92天",
+      "debt_ratio": "54%",
+      "operating_cashflow": "近12个月净流入1200万元"
+    },
+    "transactions": [
+      "近6个月主要回款来自浙江某新能源集团，单月回款波动较大。",
+      "采购付款集中在月初，存在阶段性资金缺口。",
+      "工资、税费、公用事业缴费记录连续，经营真实性较好。"
+    ],
+    "collateral": ["实际控制人连带责任保证", "核心客户应收账款质押", "设备抵押待评估"],
+    "relationship_manager_notes": ["建议测算3000万-4000万元综合授信额度", "需补充订单、发票、回款流水和应收账款明细"]
   },
   {
     "id": "CUST-1002",
     "name": "宁波海联供应链有限公司",
-    "industry": "供应链服务",
+    "industry": "供应链物流",
     "rating": "BBB+",
     "annual_revenue": "1.6亿元",
+    "net_profit_margin": "3.1%",
     "credit_exposure": "1800万元",
-    "risk_flags": ["毛利率偏低", "上下游集中度较高"],
-    "needs": ["银行承兑汇票", "短期授信"],
-    "recent_notes": "客户希望提升票据结算效率，同时保持较低融资成本。"
+    "existing_products": ["银行承兑汇票", "代发工资"],
+    "risk_flags": ["毛利率偏低", "上下游集中度较高", "票据业务贸易背景需穿透核验"],
+    "needs": ["银行承兑汇票", "短期授信", "拜访纪要"],
+    "recent_notes": "客户希望提升票据结算效率，同时保持较低融资成本。上游供应商集中，部分合同金额较大且开票集中。",
+    "financials": {
+      "revenue_growth": "9%",
+      "ar_turnover_days": "48天",
+      "debt_ratio": "61%",
+      "operating_cashflow": "近12个月净流入350万元"
+    },
+    "transactions": [
+      "票据结算金额与采购旺季相关，二季度增幅明显。",
+      "部分供应商与客户存在长期合作关系，需要核验是否存在关联方交易。",
+      "结算账户流水稳定但利润空间较薄。"
+    ],
+    "collateral": ["30%保证金", "实际控制人保证", "核心仓单资料待补充"],
+    "relationship_manager_notes": ["建议控制票据敞口并设置保证金比例", "需核验合同、发票、物流单据和供应商背景"]
+  },
+  {
+    "id": "CUST-1003",
+    "name": "成都启明电子科技有限公司",
+    "industry": "电子元器件贸易",
+    "rating": "BBB",
+    "annual_revenue": "9800万元",
+    "net_profit_margin": "2.4%",
+    "credit_exposure": "900万元",
+    "existing_products": ["流动资金贷款"],
+    "risk_flags": ["存货周转放缓", "毛利率下降", "关联交易占比上升"],
+    "needs": ["贷后检查报告", "风险处置建议", "额度重检"],
+    "recent_notes": "客户近期销售回款下降，库存金额上升。实际控制人另有关联贸易公司，与客户存在往来款。",
+    "financials": {
+      "revenue_growth": "-7%",
+      "inventory_turnover_days": "118天",
+      "debt_ratio": "68%",
+      "operating_cashflow": "近12个月净流出420万元"
+    },
+    "transactions": [
+      "近3个月销售回款较去年同期下降约23%。",
+      "向关联公司转出多笔往来款，需核验资金用途。",
+      "贷款资金使用后部分流向供应商，未见明显违规用途但需补充发票。"
+    ],
+    "collateral": ["存货质押监管协议待更新", "实际控制人保证"],
+    "relationship_manager_notes": ["建议启动贷后预警跟踪", "暂缓新增额度，要求补充库存盘点和关联交易说明"]
+  },
+  {
+    "id": "CUST-1004",
+    "name": "苏州绿能环保工程有限公司",
+    "industry": "环保工程",
+    "rating": "A",
+    "annual_revenue": "3.4亿元",
+    "net_profit_margin": "8.2%",
+    "credit_exposure": "5200万元",
+    "existing_products": ["履约保函", "流动资金贷款"],
+    "risk_flags": ["项目回款依赖财政资金", "在建项目周期较长"],
+    "needs": ["非融资性保函", "项目授信方案", "客户画像"],
+    "recent_notes": "客户新中标市政污水处理项目，需要开具履约保函并匹配项目周转资金。项目业主为地方国企，回款节点与验收进度绑定。",
+    "financials": {
+      "revenue_growth": "21%",
+      "contract_backlog": "5.6亿元",
+      "debt_ratio": "49%",
+      "operating_cashflow": "近12个月净流入2100万元"
+    },
+    "transactions": [
+      "工程款回款呈项目节点式波动。",
+      "主要付款对象为设备供应商和分包单位。",
+      "保证金支出较集中，短期占用经营现金流。"
+    ],
+    "collateral": ["项目应收账款", "20%保函保证金", "实际控制人保证"],
+    "relationship_manager_notes": ["建议结合履约保函和项目周转贷款设计组合方案", "需核验中标通知书、项目合同和回款安排"]
   }
 ]
-

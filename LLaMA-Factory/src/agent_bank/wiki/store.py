@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -19,7 +20,7 @@ class WikiStore:
             return json.load(f)
 
     def search(self, query: str, limit: int = 5) -> List[Evidence]:
-        terms = [term.lower() for term in query.replace("，", " ").replace(",", " ").split() if term.strip()]
+        terms = [term.lower() for term in re.split(r"[\s,，。；;、:/]+", query) if term.strip()]
         scored = []
         for page in self.pages:
             haystack = " ".join(
@@ -29,6 +30,7 @@ class WikiStore:
                     page.get("category", ""),
                     " ".join(page.get("tags", [])),
                     page.get("content", ""),
+                    " ".join(page.get("links", [])),
                 ]
             ).lower()
             score = sum(1 for term in terms if term in haystack)
@@ -47,7 +49,8 @@ class WikiStore:
     def find_customer(self, query: str) -> Optional[Dict[str, Any]]:
         lowered = query.lower()
         for customer in self.customers:
-            if customer["id"].lower() in lowered or customer["name"].lower() in lowered:
+            aliases = [customer["id"], customer["name"], customer.get("industry", "")]
+            if any(alias and alias.lower() in lowered for alias in aliases):
                 return customer
         return self.customers[0] if self.customers else None
 
@@ -58,4 +61,3 @@ class WikiStore:
             source=page.get("source", page.get("category", "wiki")),
             content=page["content"],
         )
-

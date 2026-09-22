@@ -60,6 +60,18 @@ def create_app() -> FastAPI:
     def credit_report(request: AgentRequest):
         return asdict(runner.run_named_workflow("credit-report", request.message))
 
+    @app.post("/agent/workflows/visit-note")
+    def visit_note(request: AgentRequest):
+        return asdict(runner.run_named_workflow("visit-note", request.message))
+
+    @app.post("/agent/workflows/post-loan-report")
+    def post_loan_report(request: AgentRequest):
+        return asdict(runner.run_named_workflow("post-loan-report", request.message))
+
+    @app.post("/agent/workflows/compliance-review")
+    def compliance_review(request: AgentRequest):
+        return asdict(runner.run_named_workflow("compliance-review", request.message))
+
     @app.post("/agent/human-review")
     def human_review(request: HumanReviewRequest):
         return {

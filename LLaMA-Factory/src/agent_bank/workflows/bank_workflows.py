@@ -19,7 +19,9 @@ class BankWorkflowRunner:
             "visit-note": "visit_note",
             "credit-report": "credit_report",
             "post-loan-report": "post_loan_report",
+            "compliance-review": "compliance_review",
+            "product-solution": "credit_report",
+            "risk-review": "post_loan_report",
         }
         workflow = workflow_map.get(name, name)
         return self.run(customer_query, workflow=workflow)
-

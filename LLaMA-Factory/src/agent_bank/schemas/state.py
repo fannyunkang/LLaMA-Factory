@@ -37,9 +37,12 @@ class BankAgentState:
     intent: str = "unknown"
     task_plan: List[str] = field(default_factory=list)
     customer_profile: Dict[str, Any] = field(default_factory=dict)
+    deterministic_metrics: Dict[str, Any] = field(default_factory=dict)
     evidence: List[Evidence] = field(default_factory=list)
     tool_calls: List[ToolCall] = field(default_factory=list)
     agent_outputs: Dict[str, str] = field(default_factory=dict)
+    debate: Dict[str, str] = field(default_factory=dict)
+    decision: Dict[str, Any] = field(default_factory=dict)
     final_report: str = ""
     human_review: HumanReview = field(default_factory=HumanReview)
     trace_id: str = ""
@@ -54,4 +57,3 @@ class BankAgentState:
 
     def add_tool_call(self, call: ToolCall) -> None:
         self.tool_calls.append(call)
-
