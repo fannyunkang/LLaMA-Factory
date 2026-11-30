@@ -39,3 +39,8 @@ Please check the LICENSE file for licensing information.
 ## Contact
 
 For questions or issues, please open an issue on GitHub.
+
+
+## 面试展示
+
+[银行客户经理现场材料核对台](LLaMA-Factory/examples/interview/README.md)

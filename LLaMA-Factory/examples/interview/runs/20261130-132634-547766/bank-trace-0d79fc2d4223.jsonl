@@ -1,0 +1,32 @@
+{"time": "2026-11-30T05:26:34Z", "event": "request", "payload": {"user_input": "为杭州星河精密制造有限公司生成授信调查报告", "workflow": "auto"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "supervisor"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "supervisor", "intent": "credit_report", "evidence_count": 0}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "customer_context"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "customer_context", "intent": "credit_report", "evidence_count": 2}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "data_room_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "data_room_agent", "intent": "credit_report", "evidence_count": 2}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "agentic_search"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "agentic_search", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "product_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "product_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "investigation_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "investigation_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "credit_modeling_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "credit_modeling_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "credit_report_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "credit_report_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "compliance_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "compliance_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "post_loan_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "post_loan_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "risk_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "risk_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "bull_case_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "bull_case_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "bear_case_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "bear_case_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "credit_judge_agent"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "credit_judge_agent", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_start", "payload": {"node": "report_composer"}}
+{"time": "2026-11-30T05:26:34Z", "event": "node_end", "payload": {"node": "report_composer", "intent": "credit_report", "evidence_count": 6}}
+{"time": "2026-11-30T05:26:34Z", "event": "response", "payload": {"final_report": "# 授信调查报告\n\n客户：杭州星河精密制造有限公司\n\n工作流：credit_report\n\n执行计划：识别客户经理当前业务意图与目标工作流、通过客户360只读视图读取客户画像、授信敞口、既有产品和风险标签、建立资料室，读取账户流水摘要、客户经理备注和押品信息，形成经营真实性判断、Agentic Search检索产品、制度、风险规则和报告模板、通过确定性工具完成额度测算、资料完整性评分和压力风险评分、多Agent生成产品适配、尽调分析、合规核验、贷后预警和风险缓释、生成支持观点与审慎观点，再由裁决Agent形成准入/复核建议、对高风险、资料缺失或合规不确定事项进入Human-in-the-loop复核、合成带证据引用、数字溯源、资料清单和裁决条件的标准化业务输出\n\n资料室核验：资料完整性评分0.82，状态为资料较完整。报告必备章节包括客户概况、经营与行业分析、财务与现金流分析、授信用途与额度测算、还款来源与押品安排、风险点与缓释措施、合规核验、裁决意见与审批建议、证据引用。重点待补资料：征信授权、担保或押品资料、应收账款确权材料。\n\n产品适配：客户需求为流动资金周转、应收账款融资、授信调查报告，建议组合为应收账款质押/保理融资、流动资金贷款。既有产品包括流动资金贷款、结算账户，应结合授信敞口3500万元、经营现金流和押品安排进行额度结构设计。\n\n尽调分析：杭州星河精密制造有限公司所属高端装备制造，年营收2.8亿元，评级A-，当前授信敞口3500万元。财务观察包括收入增速18%、资产负债率54%、经营现金流近12个月净流入1200万元。账户流水观察：近6个月主要回款来自浙江某新能源集团，单月回款波动较大；采购付款集中在月初，存在阶段性资金缺口；工资、税费、公用事业缴费记录连续，经营真实性较好。\n\n确定性测算：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合；压力风险分67，风险等级medium，压力假设为回款延迟30天、新增融资不可续作、核心客户付款集中度上升。\n\n授信报告要点：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合，风险缓释为设置保证金、押品或核心回款账户监管。报告需覆盖客户概况、经营与财务、授信用途、还款来源、担保措施、风险点、合规核验和审批建议。资料清单：营业执照、公司章程、征信授权、近两年财务报表、近12个月主要结算账户流水、授信用途说明、销售合同/采购合同、应收账款明细、担保或押品资料、还款来源说明、应收账款确权材料、核心买方回款记录、质押登记材料。\n\n合规核验：未发现硬性阻断项。\n\n贷后预警：关注应收账款增长较快、单一大客户占比偏高。建议动作：建议测算3000万-4000万元综合授信额度、需补充订单、发票、回款流水和应收账款明细。\n\n风险处置：追加应收账款账龄明细、核心买方确权和回款账户监管；控制单户敞口并设置保证金或阶段性压降安排。\n\n支持观点：支持意见：客户评级A-，年营收2.8亿元，经营现金流表现为近12个月净流入1200万元。若落实资料清单和回款监管，可按3300万元推进授信或产品组合。\n\n审慎观点：审慎意见：压力风险等级为medium，风险驱动包括应收账款增长较快、单一大客户占比偏高。资料完整性评分0.82，待补资料包括征信授权、担保或押品资料、应收账款确权材料。在资料未闭环前，应限制提款条件或进入人工复核。\n\n裁决意见：conditional_approve。前置条件：落实资料清单、执行回款账户监管、客户经理人工复核风险缓释措施。裁决依据：确定性额度测算、压力风险评分、资料完整性评分、合规规则结果、正反观点审查。\n\n数字溯源：额度测算={'suggested_limit': '3300万元', 'structure': '短期流动资金贷款+票据/保函组合', 'risk_buffer': '设置保证金、押品或核心回款账户监管', 'basis': ['客户评级', '经营现金流', '当前授信敞口', '风险标签数量', '担保及押品情况']}；压力风险={'score': 67, 'level': 'medium', 'drivers': ['应收账款增长较快', '单一大客户占比偏高'], 'stress_assumptions': ['回款延迟30天', '新增融资不可续作', '核心客户付款集中度上升']}；资料完整性={'score': 0.82, 'present_fields': ['rating', 'annual_revenue', 'credit_exposure', 'financials', 'transactions', 'collateral'], 'missing_or_pending_documents': ['征信授权', '担保或押品资料', '应收账款确权材料'], 'interpretation': '资料较完整'}\n\n证据引用：CUST-1001(杭州星河精密制造有限公司)、CUST-1001-TXN(杭州星河精密制造有限公司账户流水摘要)、TPL-CREDIT-REPORT(授信调查报告模板)、POL-CREDIT-001(授信调查基础要求)、TPL-COMPLIANCE-CHECK(合规核验清单模板)、RULE-RISK-001(贷前风险预警规则)\n\n人工复核：pending；存在风险标签，建议人工确认授信建议和缓释措施。"}}

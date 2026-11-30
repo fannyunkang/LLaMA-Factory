@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>银行 Agent · 企业材料核对</title><link rel="stylesheet" href="workbench.css">
+<body class="bank"><header><div class="wrap"><a href="/">← 项目首页</a><h1>对公产品材料核对</h1><p>选一家演示企业，补交一份材料，同时查看两款产品的资料缺口。</p></div></header>
+<main><aside><h2>企业与补件</h2><label for="company">演示企业</label><select id="company"></select>
+<form id="intake"><label for="type">补交材料</label><select id="type"></select><label for="owner">材料主体</label><input id="owner" maxlength="100" required><label for="num">材料编号</label><input id="num" maxlength="64" required><label id="fieldLabel" for="value">业务字段</label><input id="value" maxlength="100" required><label class="check"><input type="checkbox" id="signed"> 已有签章或确认记录</label><button type="submit" class="primary" id="submit" disabled>提交并重新核对</button></form>
+<p class="error" id="error" role="alert"></p><div class="actions"><button id="reset">重置本企业演示</button></div><hr><a href="/bank-demo/runs/20261130-132634-547766/index.html">查看既有授信调查案例 ↗</a></aside>
+<section><div class="banner"><h2 id="title">载入企业档案</h2><p class="muted" id="profile"></p><p id="verdict" aria-live="polite"></p></div>
+<div id="products" class="pair"></div><details class="info" open><summary>材料回执与检查原因</summary><div id="receipts"></div></details><details class="info"><summary>完整授信调查资料清单</summary><p id="full"></p></details><p><small>采用虚构企业档案与结构化演示材料。通过表示本页清单字段齐备，授信结论由人工复核。</small></p></section></main>
+<script src="common.js"></script><script src="bank.js"></script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>授信调查 · 案例工作台</title>
+<style>*{box-sizing:border-box}body{font:16px/1.75 "Microsoft YaHei",sans-serif;color:#1a3240;background:#f3f5f6;margin:0}main,header>div{max-width:1020px;margin:auto;padding:24px}header{background:#193949;color:white}h1{font-size:clamp(24px,4vw,38px);margin:.2em 0}section{background:white;padding:20px;margin:12px 0;border:1px solid #cfdadf;border-radius:8px}h2{font-size:21px}details,li{border-top:1px solid #dce4e8;padding:9px 0}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}code{overflow-wrap:anywhere}a{color:#155471}</style>
+<header><div>对公业务 / 仓库演示客户<h1>授信调查案例</h1>为杭州星河精密制造有限公司生成授信调查报告</div></header><main>
+<section><h2>测算与复核</h2><p>建议额度　<b>3300万元</b>　·　复核状态　<b>pending</b></p>
+<p>依据　客户评级、经营现金流、当前授信敞口、风险标签数量、担保及押品情况</p><p>存在风险标签，建议人工确认授信建议和缓释措施。</p>工作流结论　conditional_approve<br>附加条件　落实资料清单、执行回款账户监管、客户经理人工复核风险缓释措施</section>
+<section><h2>6 条业务证据</h2><ul><li><b>杭州星河精密制造有限公司</b> · CUST-1001<br>客户新增新能源设备订单，预计未来两个季度采购原材料资金需求增加。第一大客户销售占比约42%，账期从60天延长至90天。</li><li><b>杭州星河精密制造有限公司账户流水摘要</b> · CUST-1001-TXN<br>近6个月主要回款来自浙江某新能源集团，单月回款波动较大。；采购付款集中在月初，存在阶段性资金缺口。；工资、税费、公用事业缴费记录连续，经营真实性较好。</li><li><b>授信调查报告模板</b> · TPL-CREDIT-REPORT<br>报告结构：一、客户概况；二、经营与行业分析；三、财务与现金流分析；四、授信用途与额度测算；五、还款来源；六、担保措施；七、风险点与缓释措施；八、合规核验；九、授信建议；十、证据引用。</li><li><b>授信调查基础要求</b> · POL-CREDIT-001<br>授信调查应覆盖客户基本情况、股权结构、实际控制人、主营业务、行业地位、经营数据、财务表现、授信用途、还款来源、担保措施、关联交易、征信记录、涉诉舆情和环境合规。所有关键结论应引用客户资料、财务报表、流水、合同或制度证据。</li><li><b>合规核验清单模板</b> · TPL-COMPLIANCE-CHECK<br>清单包括：营业执照、公司章程、授权委托书、法定代表人证件、受益所有人识别、反洗钱名单筛查、征信授权、资金用途说明、交易合同、发票、物流或验收单据、回款账户信息。</li><li><b>贷前风险预警规则</b> · RULE-RISK-001<br>若出现收入下滑、毛利率明显下降、应收账款增长过快、单一客户占比过高、银行流水异常下降、负面舆情、涉诉执行、对外担保激增、抵质押物价值下降，应在授信报告中披露并提出缓释措施。</li></ul></section><section><h2>13 次工具调用</h2><details><summary>query_customer</summary><p>Loaded customer 杭州星河精密制造有限公司</p><small>关联证据　CUST-1001</small></details><details><summary>query_transactions</summary><p>Loaded 3 transaction observations</p><small>关联证据　CUST-1001-TXN</small></details><details><summary>build_report_outline</summary><p>Built report outline with 9 sections</p><small>关联证据　无</small></details><details><summary>generate_checklist</summary><p>Generated checklist with 13 items</p><small>关联证据　无</small></details><details><summary>score_data_completeness</summary><p>Data completeness score: 0.82</p><small>关联证据　无</small></details><details><summary>search_wiki</summary><p>Found 0 wiki pages for query: 为杭州星河精密制造有限公司生成授信调查报告</p><small>关联证据　无</small></details><details><summary>search_wiki</summary><p>Found 0 wiki pages for query: credit_report</p><small>关联证据　无</small></details><details><summary>search_wiki</summary><p>Found 1 wiki pages for query: 流动资金周转 应收账款融资 授信调查报告</p><small>关联证据　TPL-CREDIT-REPORT</small></details><details><summary>search_wiki</summary><p>Found 0 wiki pages for query: 应收账款增长较快 单一大客户占比偏高</p><small>关联证据　无</small></details><details><summary>search_wiki</summary><p>Found 4 wiki pages for query: 高端装备制造 授信 尽调 合规 风险 模板</p><small>关联证据　TPL-CREDIT-REPORT、POL-CREDIT-001、TPL-COMPLIANCE-CHECK、RULE-RISK-001</small></details><details><summary>assess_credit_limit</summary><p>Suggested indicative credit limit: 3300万元</p><small>关联证据　无</small></details><details><summary>stress_risk_score</summary><p>Stress risk score: 67 (medium)</p><small>关联证据　无</small></details><details><summary>check_compliance</summary><p>Compliance status: pass</p><small>关联证据　无</small></details></section>
+<section><details><summary>展开完整报告</summary><pre># 授信调查报告
+
+客户：杭州星河精密制造有限公司
+
+工作流：credit_report
+
+执行计划：识别客户经理当前业务意图与目标工作流、通过客户360只读视图读取客户画像、授信敞口、既有产品和风险标签、建立资料室，读取账户流水摘要、客户经理备注和押品信息，形成经营真实性判断、Agentic Search检索产品、制度、风险规则和报告模板、通过确定性工具完成额度测算、资料完整性评分和压力风险评分、多Agent生成产品适配、尽调分析、合规核验、贷后预警和风险缓释、生成支持观点与审慎观点，再由裁决Agent形成准入/复核建议、对高风险、资料缺失或合规不确定事项进入Human-in-the-loop复核、合成带证据引用、数字溯源、资料清单和裁决条件的标准化业务输出
+
+资料室核验：资料完整性评分0.82，状态为资料较完整。报告必备章节包括客户概况、经营与行业分析、财务与现金流分析、授信用途与额度测算、还款来源与押品安排、风险点与缓释措施、合规核验、裁决意见与审批建议、证据引用。重点待补资料：征信授权、担保或押品资料、应收账款确权材料。
+
+产品适配：客户需求为流动资金周转、应收账款融资、授信调查报告，建议组合为应收账款质押/保理融资、流动资金贷款。既有产品包括流动资金贷款、结算账户，应结合授信敞口3500万元、经营现金流和押品安排进行额度结构设计。
+
+尽调分析：杭州星河精密制造有限公司所属高端装备制造，年营收2.8亿元，评级A-，当前授信敞口3500万元。财务观察包括收入增速18%、资产负债率54%、经营现金流近12个月净流入1200万元。账户流水观察：近6个月主要回款来自浙江某新能源集团，单月回款波动较大；采购付款集中在月初，存在阶段性资金缺口；工资、税费、公用事业缴费记录连续，经营真实性较好。
+
+确定性测算：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合；压力风险分67，风险等级medium，压力假设为回款延迟30天、新增融资不可续作、核心客户付款集中度上升。
+
+授信报告要点：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合，风险缓释为设置保证金、押品或核心回款账户监管。报告需覆盖客户概况、经营与财务、授信用途、还款来源、担保措施、风险点、合规核验和审批建议。资料清单：营业执照、公司章程、征信授权、近两年财务报表、近12个月主要结算账户流水、授信用途说明、销售合同/采购合同、应收账款明细、担保或押品资料、还款来源说明、应收账款确权材料、核心买方回款记录、质押登记材料。
+
+合规核验：未发现硬性阻断项。
+
+贷后预警：关注应收账款增长较快、单一大客户占比偏高。建议动作：建议测算3000万-4000万元综合授信额度、需补充订单、发票、回款流水和应收账款明细。
+
+风险处置：追加应收账款账龄明细、核心买方确权和回款账户监管；控制单户敞口并设置保证金或阶段性压降安排。
+
+支持观点：支持意见：客户评级A-，年营收2.8亿元，经营现金流表现为近12个月净流入1200万元。若落实资料清单和回款监管，可按3300万元推进授信或产品组合。
+
+审慎观点：审慎意见：压力风险等级为medium，风险驱动包括应收账款增长较快、单一大客户占比偏高。资料完整性评分0.82，待补资料包括征信授权、担保或押品资料、应收账款确权材料。在资料未闭环前，应限制提款条件或进入人工复核。
+
+裁决意见：conditional_approve。前置条件：落实资料清单、执行回款账户监管、客户经理人工复核风险缓释措施。裁决依据：确定性额度测算、压力风险评分、资料完整性评分、合规规则结果、正反观点审查。
+
+数字溯源：额度测算={&#x27;suggested_limit&#x27;: &#x27;3300万元&#x27;, &#x27;structure&#x27;: &#x27;短期流动资金贷款+票据/保函组合&#x27;, &#x27;risk_buffer&#x27;: &#x27;设置保证金、押品或核心回款账户监管&#x27;, &#x27;basis&#x27;: [&#x27;客户评级&#x27;, &#x27;经营现金流&#x27;, &#x27;当前授信敞口&#x27;, &#x27;风险标签数量&#x27;, &#x27;担保及押品情况&#x27;]}；压力风险={&#x27;score&#x27;: 67, &#x27;level&#x27;: &#x27;medium&#x27;, &#x27;drivers&#x27;: [&#x27;应收账款增长较快&#x27;, &#x27;单一大客户占比偏高&#x27;], &#x27;stress_assumptions&#x27;: [&#x27;回款延迟30天&#x27;, &#x27;新增融资不可续作&#x27;, &#x27;核心客户付款集中度上升&#x27;]}；资料完整性={&#x27;score&#x27;: 0.82, &#x27;present_fields&#x27;: [&#x27;rating&#x27;, &#x27;annual_revenue&#x27;, &#x27;credit_exposure&#x27;, &#x27;financials&#x27;, &#x27;transactions&#x27;, &#x27;collateral&#x27;], &#x27;missing_or_pending_documents&#x27;: [&#x27;征信授权&#x27;, &#x27;担保或押品资料&#x27;, &#x27;应收账款确权材料&#x27;], &#x27;interpretation&#x27;: &#x27;资料较完整&#x27;}
+
+证据引用：CUST-1001(杭州星河精密制造有限公司)、CUST-1001-TXN(杭州星河精密制造有限公司账户流水摘要)、TPL-CREDIT-REPORT(授信调查报告模板)、POL-CREDIT-001(授信调查基础要求)、TPL-COMPLIANCE-CHECK(合规核验清单模板)、RULE-RISK-001(贷前风险预警规则)
+
+人工复核：pending；存在风险标签，建议人工确认授信建议和缓释措施。</pre></details><p>Trace ID　<code>bank-trace-0d79fc2d4223</code></p><a href="result.json">运行数据</a>　<a href="bank-trace-0d79fc2d4223.jsonl">逐事件 Trace</a></section></main></html>

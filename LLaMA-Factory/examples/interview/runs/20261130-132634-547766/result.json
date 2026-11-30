@@ -1,0 +1,360 @@
+{
+  "state": {
+    "user_input": "为杭州星河精密制造有限公司生成授信调查报告",
+    "workflow": "credit_report",
+    "customer_id": "CUST-1001",
+    "intent": "credit_report",
+    "task_plan": [
+      "识别客户经理当前业务意图与目标工作流",
+      "通过客户360只读视图读取客户画像、授信敞口、既有产品和风险标签",
+      "建立资料室，读取账户流水摘要、客户经理备注和押品信息，形成经营真实性判断",
+      "Agentic Search检索产品、制度、风险规则和报告模板",
+      "通过确定性工具完成额度测算、资料完整性评分和压力风险评分",
+      "多Agent生成产品适配、尽调分析、合规核验、贷后预警和风险缓释",
+      "生成支持观点与审慎观点，再由裁决Agent形成准入/复核建议",
+      "对高风险、资料缺失或合规不确定事项进入Human-in-the-loop复核",
+      "合成带证据引用、数字溯源、资料清单和裁决条件的标准化业务输出"
+    ],
+    "customer_profile": {
+      "id": "CUST-1001",
+      "name": "杭州星河精密制造有限公司",
+      "industry": "高端装备制造",
+      "rating": "A-",
+      "annual_revenue": "2.8亿元",
+      "net_profit_margin": "6.8%",
+      "credit_exposure": "3500万元",
+      "existing_products": [
+        "流动资金贷款",
+        "结算账户"
+      ],
+      "risk_flags": [
+        "应收账款增长较快",
+        "单一大客户占比偏高"
+      ],
+      "needs": [
+        "流动资金周转",
+        "应收账款融资",
+        "授信调查报告"
+      ],
+      "recent_notes": "客户新增新能源设备订单，预计未来两个季度采购原材料资金需求增加。第一大客户销售占比约42%，账期从60天延长至90天。",
+      "financials": {
+        "revenue_growth": "18%",
+        "ar_turnover_days": "92天",
+        "debt_ratio": "54%",
+        "operating_cashflow": "近12个月净流入1200万元"
+      },
+      "transactions": [
+        "近6个月主要回款来自浙江某新能源集团，单月回款波动较大。",
+        "采购付款集中在月初，存在阶段性资金缺口。",
+        "工资、税费、公用事业缴费记录连续，经营真实性较好。"
+      ],
+      "collateral": [
+        "实际控制人连带责任保证",
+        "核心客户应收账款质押",
+        "设备抵押待评估"
+      ],
+      "relationship_manager_notes": [
+        "建议测算3000万-4000万元综合授信额度",
+        "需补充订单、发票、回款流水和应收账款明细"
+      ]
+    },
+    "deterministic_metrics": {
+      "report_outline": [
+        "客户概况",
+        "经营与行业分析",
+        "财务与现金流分析",
+        "授信用途与额度测算",
+        "还款来源与押品安排",
+        "风险点与缓释措施",
+        "合规核验",
+        "裁决意见与审批建议",
+        "证据引用"
+      ],
+      "checklist": [
+        "营业执照",
+        "公司章程",
+        "征信授权",
+        "近两年财务报表",
+        "近12个月主要结算账户流水",
+        "授信用途说明",
+        "销售合同/采购合同",
+        "应收账款明细",
+        "担保或押品资料",
+        "还款来源说明",
+        "应收账款确权材料",
+        "核心买方回款记录",
+        "质押登记材料"
+      ],
+      "data_completeness": {
+        "score": 0.82,
+        "present_fields": [
+          "rating",
+          "annual_revenue",
+          "credit_exposure",
+          "financials",
+          "transactions",
+          "collateral"
+        ],
+        "missing_or_pending_documents": [
+          "征信授权",
+          "担保或押品资料",
+          "应收账款确权材料"
+        ],
+        "interpretation": "资料较完整"
+      },
+      "credit_limit": {
+        "suggested_limit": "3300万元",
+        "structure": "短期流动资金贷款+票据/保函组合",
+        "risk_buffer": "设置保证金、押品或核心回款账户监管",
+        "basis": [
+          "客户评级",
+          "经营现金流",
+          "当前授信敞口",
+          "风险标签数量",
+          "担保及押品情况"
+        ]
+      },
+      "stress_risk": {
+        "score": 67,
+        "level": "medium",
+        "drivers": [
+          "应收账款增长较快",
+          "单一大客户占比偏高"
+        ],
+        "stress_assumptions": [
+          "回款延迟30天",
+          "新增融资不可续作",
+          "核心客户付款集中度上升"
+        ]
+      },
+      "compliance": {
+        "status": "pass",
+        "issues": []
+      }
+    },
+    "evidence": [
+      {
+        "id": "CUST-1001",
+        "title": "杭州星河精密制造有限公司",
+        "source": "客户360只读视图",
+        "content": "客户新增新能源设备订单，预计未来两个季度采购原材料资金需求增加。第一大客户销售占比约42%，账期从60天延长至90天。"
+      },
+      {
+        "id": "CUST-1001-TXN",
+        "title": "杭州星河精密制造有限公司账户流水摘要",
+        "source": "交易流水分析只读视图",
+        "content": "近6个月主要回款来自浙江某新能源集团，单月回款波动较大。；采购付款集中在月初，存在阶段性资金缺口。；工资、税费、公用事业缴费记录连续，经营真实性较好。"
+      },
+      {
+        "id": "TPL-CREDIT-REPORT",
+        "title": "授信调查报告模板",
+        "source": "授信报告模板库",
+        "content": "报告结构：一、客户概况；二、经营与行业分析；三、财务与现金流分析；四、授信用途与额度测算；五、还款来源；六、担保措施；七、风险点与缓释措施；八、合规核验；九、授信建议；十、证据引用。"
+      },
+      {
+        "id": "POL-CREDIT-001",
+        "title": "授信调查基础要求",
+        "source": "公司授信调查作业指引",
+        "content": "授信调查应覆盖客户基本情况、股权结构、实际控制人、主营业务、行业地位、经营数据、财务表现、授信用途、还款来源、担保措施、关联交易、征信记录、涉诉舆情和环境合规。所有关键结论应引用客户资料、财务报表、流水、合同或制度证据。"
+      },
+      {
+        "id": "TPL-COMPLIANCE-CHECK",
+        "title": "合规核验清单模板",
+        "source": "合规资料清单库",
+        "content": "清单包括：营业执照、公司章程、授权委托书、法定代表人证件、受益所有人识别、反洗钱名单筛查、征信授权、资金用途说明、交易合同、发票、物流或验收单据、回款账户信息。"
+      },
+      {
+        "id": "RULE-RISK-001",
+        "title": "贷前风险预警规则",
+        "source": "信用风险预警规则库",
+        "content": "若出现收入下滑、毛利率明显下降、应收账款增长过快、单一客户占比过高、银行流水异常下降、负面舆情、涉诉执行、对外担保激增、抵质押物价值下降，应在授信报告中披露并提出缓释措施。"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "query_customer",
+        "arguments": {
+          "query": "为杭州星河精密制造有限公司生成授信调查报告"
+        },
+        "output_summary": "Loaded customer 杭州星河精密制造有限公司",
+        "evidence_ids": [
+          "CUST-1001"
+        ],
+        "confidence": 0.92
+      },
+      {
+        "tool_name": "query_transactions",
+        "arguments": {
+          "customer_id": "CUST-1001"
+        },
+        "output_summary": "Loaded 3 transaction observations",
+        "evidence_ids": [
+          "CUST-1001-TXN"
+        ],
+        "confidence": 0.86
+      },
+      {
+        "tool_name": "build_report_outline",
+        "arguments": {
+          "workflow": "credit_report",
+          "customer_id": "CUST-1001"
+        },
+        "output_summary": "Built report outline with 9 sections",
+        "evidence_ids": [],
+        "confidence": 0.88
+      },
+      {
+        "tool_name": "generate_checklist",
+        "arguments": {
+          "workflow": "credit_report",
+          "customer_id": "CUST-1001"
+        },
+        "output_summary": "Generated checklist with 13 items",
+        "evidence_ids": [],
+        "confidence": 0.88
+      },
+      {
+        "tool_name": "score_data_completeness",
+        "arguments": {
+          "workflow": "credit_report",
+          "customer_id": "CUST-1001"
+        },
+        "output_summary": "Data completeness score: 0.82",
+        "evidence_ids": [],
+        "confidence": 0.88
+      },
+      {
+        "tool_name": "search_wiki",
+        "arguments": {
+          "query": "为杭州星河精密制造有限公司生成授信调查报告",
+          "limit": 4
+        },
+        "output_summary": "Found 0 wiki pages for query: 为杭州星河精密制造有限公司生成授信调查报告",
+        "evidence_ids": [],
+        "confidence": 0.82
+      },
+      {
+        "tool_name": "search_wiki",
+        "arguments": {
+          "query": "credit_report",
+          "limit": 4
+        },
+        "output_summary": "Found 0 wiki pages for query: credit_report",
+        "evidence_ids": [],
+        "confidence": 0.82
+      },
+      {
+        "tool_name": "search_wiki",
+        "arguments": {
+          "query": "流动资金周转 应收账款融资 授信调查报告",
+          "limit": 4
+        },
+        "output_summary": "Found 1 wiki pages for query: 流动资金周转 应收账款融资 授信调查报告",
+        "evidence_ids": [
+          "TPL-CREDIT-REPORT"
+        ],
+        "confidence": 0.82
+      },
+      {
+        "tool_name": "search_wiki",
+        "arguments": {
+          "query": "应收账款增长较快 单一大客户占比偏高",
+          "limit": 4
+        },
+        "output_summary": "Found 0 wiki pages for query: 应收账款增长较快 单一大客户占比偏高",
+        "evidence_ids": [],
+        "confidence": 0.82
+      },
+      {
+        "tool_name": "search_wiki",
+        "arguments": {
+          "query": "高端装备制造 授信 尽调 合规 风险 模板",
+          "limit": 4
+        },
+        "output_summary": "Found 4 wiki pages for query: 高端装备制造 授信 尽调 合规 风险 模板",
+        "evidence_ids": [
+          "TPL-CREDIT-REPORT",
+          "POL-CREDIT-001",
+          "TPL-COMPLIANCE-CHECK",
+          "RULE-RISK-001"
+        ],
+        "confidence": 0.82
+      },
+      {
+        "tool_name": "assess_credit_limit",
+        "arguments": {
+          "customer_id": "CUST-1001"
+        },
+        "output_summary": "Suggested indicative credit limit: 3300万元",
+        "evidence_ids": [],
+        "confidence": 0.74
+      },
+      {
+        "tool_name": "stress_risk_score",
+        "arguments": {
+          "customer_id": "CUST-1001"
+        },
+        "output_summary": "Stress risk score: 67 (medium)",
+        "evidence_ids": [],
+        "confidence": 0.8
+      },
+      {
+        "tool_name": "check_compliance",
+        "arguments": {
+          "customer_id": "CUST-1001",
+          "proposed_product": "产品适配：客户需求为流动资金周转、应收账款融资、授信调查报告，建议组合为应收账款质押/保理融资、流动资金贷款。既有产品包括流动资金贷款、结算账户，应结合授信敞口3500万元、经营现金流和押品安排进行额度结构设计。"
+        },
+        "output_summary": "Compliance status: pass",
+        "evidence_ids": [],
+        "confidence": 0.84
+      }
+    ],
+    "agent_outputs": {
+      "data_room_agent": "资料室核验：资料完整性评分0.82，状态为资料较完整。报告必备章节包括客户概况、经营与行业分析、财务与现金流分析、授信用途与额度测算、还款来源与押品安排、风险点与缓释措施、合规核验、裁决意见与审批建议、证据引用。重点待补资料：征信授权、担保或押品资料、应收账款确权材料。",
+      "product_agent": "产品适配：客户需求为流动资金周转、应收账款融资、授信调查报告，建议组合为应收账款质押/保理融资、流动资金贷款。既有产品包括流动资金贷款、结算账户，应结合授信敞口3500万元、经营现金流和押品安排进行额度结构设计。",
+      "investigation_agent": "尽调分析：杭州星河精密制造有限公司所属高端装备制造，年营收2.8亿元，评级A-，当前授信敞口3500万元。财务观察包括收入增速18%、资产负债率54%、经营现金流近12个月净流入1200万元。账户流水观察：近6个月主要回款来自浙江某新能源集团，单月回款波动较大；采购付款集中在月初，存在阶段性资金缺口；工资、税费、公用事业缴费记录连续，经营真实性较好。",
+      "credit_modeling_agent": "确定性测算：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合；压力风险分67，风险等级medium，压力假设为回款延迟30天、新增融资不可续作、核心客户付款集中度上升。",
+      "credit_report_agent": "授信报告要点：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合，风险缓释为设置保证金、押品或核心回款账户监管。报告需覆盖客户概况、经营与财务、授信用途、还款来源、担保措施、风险点、合规核验和审批建议。资料清单：营业执照、公司章程、征信授权、近两年财务报表、近12个月主要结算账户流水、授信用途说明、销售合同/采购合同、应收账款明细、担保或押品资料、还款来源说明、应收账款确权材料、核心买方回款记录、质押登记材料。",
+      "compliance_agent": "合规核验：未发现硬性阻断项。",
+      "post_loan_agent": "贷后预警：关注应收账款增长较快、单一大客户占比偏高。建议动作：建议测算3000万-4000万元综合授信额度、需补充订单、发票、回款流水和应收账款明细。",
+      "risk_agent": "风险处置：追加应收账款账龄明细、核心买方确权和回款账户监管；控制单户敞口并设置保证金或阶段性压降安排。",
+      "credit_judge_agent": "裁决意见：conditional_approve。前置条件：落实资料清单、执行回款账户监管、客户经理人工复核风险缓释措施。裁决依据：确定性额度测算、压力风险评分、资料完整性评分、合规规则结果、正反观点审查。"
+    },
+    "debate": {
+      "bull_case": "支持意见：客户评级A-，年营收2.8亿元，经营现金流表现为近12个月净流入1200万元。若落实资料清单和回款监管，可按3300万元推进授信或产品组合。",
+      "bear_case": "审慎意见：压力风险等级为medium，风险驱动包括应收账款增长较快、单一大客户占比偏高。资料完整性评分0.82，待补资料包括征信授权、担保或押品资料、应收账款确权材料。在资料未闭环前，应限制提款条件或进入人工复核。"
+    },
+    "decision": {
+      "decision": "conditional_approve",
+      "conditions": [
+        "落实资料清单",
+        "执行回款账户监管",
+        "客户经理人工复核风险缓释措施"
+      ],
+      "basis": [
+        "确定性额度测算",
+        "压力风险评分",
+        "资料完整性评分",
+        "合规规则结果",
+        "正反观点审查"
+      ]
+    },
+    "final_report": "# 授信调查报告\n\n客户：杭州星河精密制造有限公司\n\n工作流：credit_report\n\n执行计划：识别客户经理当前业务意图与目标工作流、通过客户360只读视图读取客户画像、授信敞口、既有产品和风险标签、建立资料室，读取账户流水摘要、客户经理备注和押品信息，形成经营真实性判断、Agentic Search检索产品、制度、风险规则和报告模板、通过确定性工具完成额度测算、资料完整性评分和压力风险评分、多Agent生成产品适配、尽调分析、合规核验、贷后预警和风险缓释、生成支持观点与审慎观点，再由裁决Agent形成准入/复核建议、对高风险、资料缺失或合规不确定事项进入Human-in-the-loop复核、合成带证据引用、数字溯源、资料清单和裁决条件的标准化业务输出\n\n资料室核验：资料完整性评分0.82，状态为资料较完整。报告必备章节包括客户概况、经营与行业分析、财务与现金流分析、授信用途与额度测算、还款来源与押品安排、风险点与缓释措施、合规核验、裁决意见与审批建议、证据引用。重点待补资料：征信授权、担保或押品资料、应收账款确权材料。\n\n产品适配：客户需求为流动资金周转、应收账款融资、授信调查报告，建议组合为应收账款质押/保理融资、流动资金贷款。既有产品包括流动资金贷款、结算账户，应结合授信敞口3500万元、经营现金流和押品安排进行额度结构设计。\n\n尽调分析：杭州星河精密制造有限公司所属高端装备制造，年营收2.8亿元，评级A-，当前授信敞口3500万元。财务观察包括收入增速18%、资产负债率54%、经营现金流近12个月净流入1200万元。账户流水观察：近6个月主要回款来自浙江某新能源集团，单月回款波动较大；采购付款集中在月初，存在阶段性资金缺口；工资、税费、公用事业缴费记录连续，经营真实性较好。\n\n确定性测算：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合；压力风险分67，风险等级medium，压力假设为回款延迟30天、新增融资不可续作、核心客户付款集中度上升。\n\n授信报告要点：建议参考额度3300万元，额度结构为短期流动资金贷款+票据/保函组合，风险缓释为设置保证金、押品或核心回款账户监管。报告需覆盖客户概况、经营与财务、授信用途、还款来源、担保措施、风险点、合规核验和审批建议。资料清单：营业执照、公司章程、征信授权、近两年财务报表、近12个月主要结算账户流水、授信用途说明、销售合同/采购合同、应收账款明细、担保或押品资料、还款来源说明、应收账款确权材料、核心买方回款记录、质押登记材料。\n\n合规核验：未发现硬性阻断项。\n\n贷后预警：关注应收账款增长较快、单一大客户占比偏高。建议动作：建议测算3000万-4000万元综合授信额度、需补充订单、发票、回款流水和应收账款明细。\n\n风险处置：追加应收账款账龄明细、核心买方确权和回款账户监管；控制单户敞口并设置保证金或阶段性压降安排。\n\n支持观点：支持意见：客户评级A-，年营收2.8亿元，经营现金流表现为近12个月净流入1200万元。若落实资料清单和回款监管，可按3300万元推进授信或产品组合。\n\n审慎观点：审慎意见：压力风险等级为medium，风险驱动包括应收账款增长较快、单一大客户占比偏高。资料完整性评分0.82，待补资料包括征信授权、担保或押品资料、应收账款确权材料。在资料未闭环前，应限制提款条件或进入人工复核。\n\n裁决意见：conditional_approve。前置条件：落实资料清单、执行回款账户监管、客户经理人工复核风险缓释措施。裁决依据：确定性额度测算、压力风险评分、资料完整性评分、合规规则结果、正反观点审查。\n\n数字溯源：额度测算={'suggested_limit': '3300万元', 'structure': '短期流动资金贷款+票据/保函组合', 'risk_buffer': '设置保证金、押品或核心回款账户监管', 'basis': ['客户评级', '经营现金流', '当前授信敞口', '风险标签数量', '担保及押品情况']}；压力风险={'score': 67, 'level': 'medium', 'drivers': ['应收账款增长较快', '单一大客户占比偏高'], 'stress_assumptions': ['回款延迟30天', '新增融资不可续作', '核心客户付款集中度上升']}；资料完整性={'score': 0.82, 'present_fields': ['rating', 'annual_revenue', 'credit_exposure', 'financials', 'transactions', 'collateral'], 'missing_or_pending_documents': ['征信授权', '担保或押品资料', '应收账款确权材料'], 'interpretation': '资料较完整'}\n\n证据引用：CUST-1001(杭州星河精密制造有限公司)、CUST-1001-TXN(杭州星河精密制造有限公司账户流水摘要)、TPL-CREDIT-REPORT(授信调查报告模板)、POL-CREDIT-001(授信调查基础要求)、TPL-COMPLIANCE-CHECK(合规核验清单模板)、RULE-RISK-001(贷前风险预警规则)\n\n人工复核：pending；存在风险标签，建议人工确认授信建议和缓释措施。",
+    "human_review": {
+      "required": true,
+      "reason": "存在风险标签，建议人工确认授信建议和缓释措施。",
+      "status": "pending",
+      "reviewer_note": ""
+    },
+    "trace_id": "bank-trace-0d79fc2d4223",
+    "errors": []
+  },
+  "scores": {
+    "evidence_coverage": 1.0,
+    "report_completeness": 1.0,
+    "tool_success": 1.0,
+    "human_review_gate": 1.0,
+    "deterministic_compute": 1.0,
+    "debate_coverage": 1.0
+  }
+}
