@@ -12,3 +12,7 @@
 4 家虚构企业、10 条独立序列，共 24 次提交。有效材料 11 份，无效材料 13 份。产品手册描述业务核查方向；材料主体、签章和字段条件来自演示核对规范。标签由项目内单独维护的固定样例提供。
 
 [验收 Skill](../../../.agents/skills/bank-material-eval/SKILL.md) · [独立标注](../../../.agents/skills/bank-material-eval/references/cases.json) · [逐次实测结果](acceptance/result.json)
+
+## 第四期性能与回归
+
+性能基线使用 Locust 驱动真实补件接口，对正常接收、缺签章退回、修正、60 份与 61 份分别断言。独立材料用例另行冒烟。[Locust 脚本](performance/bank_load.py) · [逐请求基线](performance/baseline.json) · [材料冒烟实测](performance/smoke.json)
