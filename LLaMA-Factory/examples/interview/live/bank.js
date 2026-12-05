@@ -25,7 +25,13 @@ function render(){
       const seen=p.after.includes(type), newItem=seen&&!p.before.includes(type);
       list.append(node('li',(newItem?'本次补齐':seen?'已收齐':'待补交')+'　'+docs[type].name,newItem?'good':''));
     }
-    const details=node('details');details.append(node('summary','产品核对依据'),node('p',p.clause),node('small',p.id+' · '+p.source));
+    if(submitted.length){
+      const applies=p.items.includes(latest.type);
+      const msg=!applies?'该材料不在本产品清单中':latest.issues.length?'退回 · '+latest.issues.join('；'):
+        p.before.includes(latest.type)?'已接收 · 原有覆盖项继续有效':'本次补齐 · '+docs[latest.type].name;
+      card.append(node('p',msg,applies&&latest.issues.length?'error':'muted'));
+    }
+    const details=node('details');details.open=!!submitted.length && p.items.includes(latest.type);details.append(node('summary','产品手册条款依据'),node('p',p.clause),node('small',p.id+' · '+p.source));
     card.append(list,details);return card;
   }));
   $('receipts').replaceChildren(...receipts.slice().reverse().map(r=>{
@@ -33,7 +39,7 @@ function render(){
     item.append(node('strong',docs[r.type].name+' · '+(r.issues.length?'退回':'已接收')),
       node('p',r.source+'　'+r.owner+'　'+r.number),
       node('small',docs[r.type].label+'　'+(r.value||'空')+'　·　'+(r.signed?'已签章':'无签章')));
-    if(r.issues.length)item.append(node('p',r.issues.join('；'),'error'));
+    if(r.issues.length)item.append(node('p','演示收件规则 · '+r.issues.join('；'),'error'));
     return item;
   }));
   $('full').textContent=state.workflowList.join('、');
@@ -69,7 +75,73 @@ $('intake').onsubmit=async e=>{
 (async()=>{try{
   const companies=await api('/api/bank/companies');
   for(const c of companies)$('company').add(new Option(c.name,c.id));
-  const saved=sessionStorage.getItem('bank-active-company');
+  const requested=new URLSearchParams(location.search).get('company');
+  const saved=companies.some(c=>c.id===requested)?requested:sessionStorage.getItem('bank-active-company');
   if(companies.some(c=>c.id===saved))$('company').value=saved;
   await openCompany();
 }catch(err){$('error').textContent=err.message}})();
+
+const batch = JSON.parse($('bank-report').textContent);
+function reportTab() {
+  const reporting=location.hash==='#acceptance';
+  $('desk').hidden=reporting;
+  $('acceptance').hidden=!reporting;
+  for(const a of document.querySelectorAll('.bank-tabs a')){
+    if(a.hash===(reporting?'#acceptance':'#desk'))a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+}
+const docNames={order:'采购订单',contract:'销售／采购合同',aging:'应收账款账龄明细',collection:'回款流水',confirmation:'应收账款确权函',pledge:'质押登记查询回执',invoice:'交易发票',delivery:'物流／验收单据',deposit:'保证金来源说明',schedule:'项目进度说明',guarantee:'保证责任条款'};
+function materialList(items){return items?.map(k=>docNames[k]||k).join('、')||'无';}
+function caseDetails(){
+  const rows=batch.rows.filter(r=>r.case===$('sequence').value);
+  $('caseSteps').replaceChildren();
+  for(const r of rows){
+    const detail=node('details',null,'case-detail');detail.open=r.step===1;
+    detail.append(node('summary','第 '+r.step+' 次 · '+r.scenario+' · '+r.docName+' · '+(r.passed?'断言通过':'有差异')),
+      node('p',r.document.owner+'　|　编号 '+r.document.number+'　|　字段 '+r.document.value+'　|　'+(r.document.signed?'已签章':'缺签章')),
+      node('p','独立标注：'+(r.valid?'接收':'退回')+'　·　实测：'+(r.accepted?'接收':'退回')),
+      node('p','预期原因：'+(r.expectedReasons.join('、')||'无')+'　·　实际原因：'+(r.issues.join('、')||'无')));
+    const pair=node('div',null,'bank-grid');
+    for(const p of r.products){
+      const c=node('div',null,'clause');
+      c.append(node('b',p.title||p.id),node('p','补件前　'+materialList(p.before)),
+        node('p','补件后　'+materialList(p.after)),node('small','标注预期　'+materialList(p.expectedBefore)+' → '+materialList(p.expectedAfter)),
+        node('p','实际手册原文　'+(p.clause||'未返回')),node('small',p.id+' · '+(p.source||'来源缺失')));
+      pair.append(c);
+    }
+    detail.append(pair,node('p',Object.entries(r.checks).map(([k,v])=>(v?'✓ ':'× ')+k).join('　'),'checks'));
+    $('caseSteps').append(detail);
+  }
+}
+function displayBatch(){
+  const s=batch.summary;
+  $('batchInfo').textContent=new Date(batch.utc).toLocaleString('zh-CN')+' · '+batch.mode+' 实跑 · '+batch.cases+' 条序列 · '+s.total+' 次提交';
+  for(const [label,value,num,den] of [['错误接受率',s.FAR,s.FP,s.invalid],['错误拒绝率',s.FRR,s.FN,s.valid]]){
+    const c=node('div',null,'rate');
+    c.append(node('span',label),node('b',value==null?'无样本':(100*value).toFixed(1)+'%'),
+      node('small',num+' / '+den+(label==='错误接受率'?' 份标注无效材料':' 份标注有效材料')));
+    $('rates').append(c);
+  }
+  const t=node('table');
+  for(const [i,row] of [['独立标注','实际接收','实际退回'],['有效材料',s.TP,s.FN],['无效材料',s.FP,s.TN]].entries()){
+    const tr=node('tr');for(const [j,cell] of row.entries())tr.append(node(i===0||j===0?'th':'td',cell));t.append(tr);
+  }
+  $('matrix').append(t);
+  $('coverage').textContent='全项通过 '+s.passed+'/'+s.total+' · 标注版本 '+batch.version+' · SHA-256 '+batch.labelHash.slice(0,12);
+  const scenarios=new Map(), sequences=new Map();
+  for(const r of batch.rows){
+    sequences.set(r.case,r.companyName+' · '+r.docName);
+    const n=scenarios.get(r.scenario)||{pass:0,count:0};n.pass+=Number(r.passed);n.count++;scenarios.set(r.scenario,n);
+  }
+  for(const [name,n] of scenarios){
+    const row=node('div',null,'scenario'),bar=node('progress');
+    bar.max=n.count;bar.value=n.pass;bar.setAttribute('aria-label',name+' 全项通过数');
+    row.append(node('span',name),bar,node('span',n.pass+' / '+n.count));$('scenarioBars').append(row);
+  }
+  for(const [id,name] of sequences)$('sequence').add(new Option(id+' · '+name,id));
+  $('sequence').onchange=caseDetails;caseDetails();
+}
+if(batch.summary)displayBatch();
+window.addEventListener('hashchange',reportTab);
+reportTab();

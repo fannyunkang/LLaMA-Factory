@@ -1,0 +1,399 @@
+{
+  "version": "bank-intake-v1",
+  "units": "每次提交一份材料，各序列独立从演示初始档案开始。",
+  "companies": {
+    "CUST-1001": {
+      "name": "杭州星河精密制造有限公司",
+      "initial": {
+        "PROD-WC-001": [
+          "contract",
+          "aging"
+        ],
+        "PROD-SCF-001": [
+          "aging"
+        ]
+      }
+    },
+    "CUST-1002": {
+      "name": "宁波海联供应链有限公司",
+      "initial": {
+        "PROD-BILL-001": [
+          "contract",
+          "invoice"
+        ],
+        "PROD-WC-001": [
+          "contract"
+        ]
+      }
+    },
+    "CUST-1003": {
+      "name": "成都启明电子科技有限公司",
+      "initial": {
+        "PROD-WC-001": [
+          "order"
+        ],
+        "PROD-BILL-001": [
+          "delivery"
+        ]
+      }
+    },
+    "CUST-1004": {
+      "name": "苏州绿能环保工程有限公司",
+      "initial": {
+        "PROD-LG-001": [
+          "contract",
+          "schedule"
+        ],
+        "PROD-WC-001": [
+          "contract"
+        ]
+      }
+    }
+  },
+  "productEvidence": {
+    "PROD-WC-001": [
+      "公司金融产品手册-对公信贷",
+      "真实交易背景、采购订单、销售合同、回款周期"
+    ],
+    "PROD-SCF-001": [
+      "供应链金融产品手册",
+      "确权情况、账龄结构、核心买方信用、历史回款表现"
+    ],
+    "PROD-BILL-001": [
+      "票据业务产品手册",
+      "合同、发票、物流单据、贸易对手、保证金比例"
+    ],
+    "PROD-LG-001": [
+      "交易银行产品手册",
+      "基础合同、项目进度、保证责任边界、保证金比例"
+    ]
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "company": "CUST-1001",
+      "type": "collection",
+      "number": "TEST-A01",
+      "steps": [
+        {
+          "scenario": "主体不符",
+          "value": "48",
+          "valid": false,
+          "reasons": [
+            "主体"
+          ],
+          "gain": [],
+          "owner": "宁波海联供应链有限公司",
+          "signed": true
+        },
+        {
+          "scenario": "缺签章",
+          "value": "48",
+          "valid": false,
+          "reasons": [
+            "签章"
+          ],
+          "gain": [],
+          "signed": false
+        },
+        {
+          "scenario": "修正补交",
+          "value": "48",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-WC-001",
+            "PROD-SCF-001"
+          ],
+          "signed": true
+        },
+        {
+          "scenario": "有效材料重复补交",
+          "value": "48",
+          "valid": true,
+          "reasons": [],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "已接收后提交错主体",
+          "value": "48",
+          "valid": false,
+          "reasons": [
+            "主体"
+          ],
+          "gain": [],
+          "owner": "宁波海联供应链有限公司",
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "company": "CUST-1001",
+      "type": "pledge",
+      "number": "TEST-A02",
+      "steps": [
+        {
+          "scenario": "字段无效",
+          "value": "!",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "修正补交",
+          "value": "REG-2026-014",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-SCF-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "company": "CUST-1002",
+      "type": "deposit",
+      "number": "TEST-B01",
+      "steps": [
+        {
+          "scenario": "字段无效",
+          "value": "101",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "字段无效",
+          "value": "0",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "修正补交",
+          "value": "100",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-BILL-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "company": "CUST-1002",
+      "type": "delivery",
+      "number": "TEST-B02",
+      "steps": [
+        {
+          "scenario": "复合缺陷",
+          "value": "1.5",
+          "valid": false,
+          "reasons": [
+            "主体",
+            "签章",
+            "字段"
+          ],
+          "gain": [],
+          "owner": "杭州星河精密制造有限公司",
+          "signed": false
+        },
+        {
+          "scenario": "仍待修正",
+          "value": "1.5",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "修正补交",
+          "value": "2",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-BILL-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "company": "CUST-1003",
+      "type": "contract",
+      "number": "TEST-C01",
+      "steps": [
+        {
+          "scenario": "缺签章",
+          "value": "120",
+          "valid": false,
+          "reasons": [
+            "签章"
+          ],
+          "gain": [],
+          "signed": false
+        },
+        {
+          "scenario": "修正补交",
+          "value": "120",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-WC-001",
+            "PROD-BILL-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "company": "CUST-1003",
+      "type": "invoice",
+      "number": "TEST-C02",
+      "steps": [
+        {
+          "scenario": "字段无效",
+          "value": "非金额",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "字段无效",
+          "value": "-0.01",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "修正补交",
+          "value": "0.01",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-BILL-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "company": "CUST-1004",
+      "type": "guarantee",
+      "number": "TEST-D01",
+      "steps": [
+        {
+          "scenario": "字段无效",
+          "value": "3.5",
+          "valid": false,
+          "reasons": [
+            "字段"
+          ],
+          "gain": [],
+          "signed": true
+        },
+        {
+          "scenario": "修正补交",
+          "value": "180",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-LG-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "company": "CUST-1004",
+      "type": "order",
+      "number": "TEST-D02",
+      "steps": [
+        {
+          "scenario": "字段无效",
+          "value": "80",
+          "valid": false,
+          "reasons": [
+            "编号"
+          ],
+          "gain": [],
+          "signed": true,
+          "number": "?"
+        },
+        {
+          "scenario": "修正补交",
+          "value": "80",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-WC-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "company": "CUST-1004",
+      "type": "deposit",
+      "number": "TEST-D03",
+      "steps": [
+        {
+          "scenario": "首次有效提交",
+          "value": "30",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-LG-001"
+          ],
+          "signed": true
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "company": "CUST-1002",
+      "type": "order",
+      "number": "TEST-B03",
+      "steps": [
+        {
+          "scenario": "首次有效提交",
+          "value": "80",
+          "valid": true,
+          "reasons": [],
+          "gain": [
+            "PROD-WC-001"
+          ],
+          "signed": true
+        }
+      ]
+    }
+  ]
+}
