@@ -13,4 +13,6 @@ python .agents/skills/bank-material-eval/scripts/run_acceptance.py --portal http
 
 省略 `--portal` 可直接回归仓库的 `material_desk.assess`。只有需要刷新面试页时添加 `--embed`，它会把该次实测嵌入 `LLaMA-Factory/examples/interview/live/bank.html`。统一首页启动时会读取各仓库的展示文件。
 
+页面的「材料验收测试工作台」使用嵌入的原始独立标注生成可编辑表单，按完整提交前缀判断是否仍与原序列一致。点击「现场复跑全部原用例」会重新执行 HTTP 提交并更新该次批次统计。通过 `LLaMA-Factory/examples/interview/acceptance/verify_workbench.py --reference <HTTP报告>` 可从首页操作真实 Chrome，将浏览器回执、产品状态和条款逐份与 Skill 报告对照。可选 `--check-rate-directions` 使用独立的浏览器模拟回执校验非零误收误拒；这些数据不写入报告。
+
 每份现场提交计一次；共有材料核验两款产品的完整前后集合，但不增加率的分母。错误接受率 = FP / 标注无效数，错误拒绝率 = FN / 标注有效数。分母为空时记录 null。初始档案不计样本。逐步展开退回原因、预期与实测状态及产品手册原文；全项通过还要求这些断言成立。接口中断时先排查服务；报告中的业务失败应保留供回放。退出码 0 表示所有断言通过，产生完整报告且退出码 1 表示存在验收差异。

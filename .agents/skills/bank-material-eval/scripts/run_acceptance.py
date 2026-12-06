@@ -12,6 +12,7 @@ SKILL = Path(__file__).resolve().parents[1]
 EXAMPLES = SKILL.parents[2] / "LLaMA-Factory/examples"
 LABELS = SKILL / "references/cases.json"
 OPEN = '<script type="application/json" id="bank-report">'
+CASE_OPEN = '<script type="application/json" id="bank-cases">'
 REASON_TEXT = {"主体": "主体", "签章": "签章", "编号": "材料编号", "字段": "格式或取值"}
 
 
@@ -102,10 +103,12 @@ def main():
     if args.embed:
         file = EXAMPLES / "interview/live/bank.html"
         content = file.read_text(encoding="utf8")
-        start = content.index(OPEN) + len(OPEN)
-        end = content.index("</script>", start)
-        encoded = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-        file.write_text(content[:start]+encoded+content[end:], encoding="utf8")
+        for marker, payload in ((OPEN, report), (CASE_OPEN, dict(data, reasonText=REASON_TEXT))):
+            start = content.index(marker) + len(marker)
+            end = content.index("</script>", start)
+            encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+            content = content[:start]+encoded+content[end:]
+        file.write_text(content, encoding="utf8")
     print(json.dumps(report["summary"], ensure_ascii=False))
     return int(report["summary"]["passed"] != len(rows))
 
