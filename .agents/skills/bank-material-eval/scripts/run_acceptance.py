@@ -70,7 +70,7 @@ def evaluate(labels, assess):
                                   clause=card.get("clause"), expectedQuote=quote))
                 expected[pid] = after
             rows.append(dict(case=case["id"], step=index, company=company, companyName=profile["name"],
-                             scenario=step["scenario"], document=doc, docName=result["documents"][case["type"]]["name"],
+                             scenario=step["scenario"], receipt=receipt, document=doc, docName=result["documents"][case["type"]]["name"],
                              valid=step["valid"], accepted=accepted, expectedReasons=step["reasons"], issues=issues,
                              checks=checks, passed=all(checks.values()), products=cards))
     return rows

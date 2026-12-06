@@ -81,7 +81,8 @@ $('intake').onsubmit=async e=>{
   await openCompany();
 }catch(err){$('error').textContent=err.message}})();
 
-const batch = JSON.parse($('bank-report').textContent);
+const smokeQuery = new URLSearchParams(location.search);
+let batch = JSON.parse($('bank-report').textContent);
 function reportTab() {
   const reporting=location.hash==='#acceptance';
   const testing=location.hash==='#testing';
@@ -99,7 +100,7 @@ function caseDetails(){
   const rows=batch.rows.filter(r=>r.case===$('sequence').value);
   $('caseSteps').replaceChildren();
   for(const r of rows){
-    const detail=node('details',null,'case-detail');detail.open=r.step===1;
+    const detail=node('details',null,'case-detail');detail.open=r.step===(r.case===smokeQuery.get("case") ? Number(smokeQuery.get("step")) : 1);
     detail.append(node('summary','第 '+r.step+' 次 · '+r.scenario+' · '+r.docName+' · '+(r.passed?'断言通过':'有差异')),
       node('p',r.document.owner+'　|　编号 '+r.document.number+'　|　字段 '+r.document.value+'　|　'+(r.document.signed?'已签章':'缺签章')),
       node('p','独立标注：'+(r.valid?'接收':'退回')+'　·　实测：'+(r.accepted?'接收':'退回')),
@@ -113,6 +114,7 @@ function caseDetails(){
       pair.append(c);
     }
     detail.append(pair,node('p',Object.entries(r.checks).map(([k,v])=>(v?'✓ ':'× ')+k).join('　'),'checks'));
+    if(r.receipt){const raw=node('details');raw.append(node('summary','接口原始回执'),node('pre',JSON.stringify(r.receipt,null,2)));detail.append(raw);}
     $('caseSteps').append(detail);
   }
 }
@@ -144,7 +146,14 @@ function displayBatch(){
   for(const [id,name] of sequences)$('sequence').add(new Option(id+' · '+name,id));
   $('sequence').onchange=caseDetails;caseDetails();
 }
-if(batch.summary)displayBatch();
+if(smokeQuery.has('smoke')){
+  const id=smokeQuery.get('smoke');
+  if(/^[0-9a-f]{32}$/.test(id)){
+    api('/smoke-runs/'+id+'/bank.json').then(report=>{
+      batch=report;displayBatch();$('sequence').value=smokeQuery.get('case');caseDetails();
+    }).catch(err=>{$('batchInfo').textContent='无法读取本次银行回执 · '+err.message;});
+  }else $('batchInfo').textContent='无效的冒烟批次';
+}else if(batch.summary)displayBatch();
 window.addEventListener('hashchange',reportTab);
 reportTab();
 
